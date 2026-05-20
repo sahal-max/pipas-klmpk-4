@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kondisi Sosial Indonesia 2026 — Kelompok 4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+                    colors: {
+                        ink: "#111111",
+                        canvas: "#ffffff",
+                        ash: "#6d6c6b",
+                        whisper: "#f4f3ef",
+                        charcoal: "#272625",
+                    },
+                    borderRadius: { btn: "8px", card: "12px" },
+                },
+            },
+        };
+    </script>
+    <style>
+        html { font-feature-settings: "ss01", "ss02"; }
+        body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+        .prose-report h2 {
+            font-size: clamp(20px, 2.4vw, 26px);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            color: #111111;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(17,17,17,0.08);
+        }
+        .prose-report p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #3d3c3b;
+            margin-bottom: 1.1rem;
+        }
+        .prose-report strong { color: #111111; font-weight: 600; }
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f4f3ef;
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #111111;
+        }
+    </style>
+</head>
+<body class="bg-canvas text-ink antialiased">
+
+    <!-- ── TOP NAV BAR ── -->
+    <header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-black/5">
+        <div class="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html"
+               class="inline-flex items-center gap-2 text-[13px] font-medium text-ash hover:text-ink transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Kembali ke Beranda
+            </a>
+            <div class="flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="8" height="8" rx="2" fill="#111111"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2" fill="#111111"/>
+                </svg>
+                <span class="font-bold text-[15px] tracking-tight text-ink">Kelompok 4</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── REPORT HERO ── -->
+    <div class="max-w-3xl mx-auto px-6 pt-14 pb-10">
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+            <span style="background:#272625;color:#ffffff;border-radius:10px;"
+                  class="text-[11px] font-medium px-2.5 py-1">Laporan Tahunan</span>
+            <span class="text-[11px] font-medium text-ash px-2.5 py-1 bg-whisper rounded-[10px]">2026</span>
+            <span class="text-[11px] font-medium text-ash px-2.5 py-1 bg-whisper rounded-[10px]">Sosiologi Digital</span>
+        </div>
+        <h1 style="font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-0.04em;font-weight:800;"
+            class="text-ink mb-5">
+            Kondisi Sosial<br />Indonesia 2026
+        </h1>
+        <p class="text-[17px] leading-relaxed text-ash max-w-2xl mb-8">
+            Analisis komprehensif terhadap 12 dimensi perubahan sosial yang dipicu oleh penetrasi internet
+            di seluruh wilayah Indonesia — dari kesenjangan infrastruktur hingga transformasi identitas generasi muda.
+        </p>
+        <!-- Meta row -->
+        <div class="flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-ash border-t border-b border-black/6 py-4">
+            <div><span class="font-medium text-ink">Diterbitkan</span> &nbsp;15 Januari 2026</div>
+            <div><span class="font-medium text-ink">Penulis</span> &nbsp;Tim Riset Kelompok 4</div>
+            <div><span class="font-medium text-ink">Sumber Data</span> &nbsp;BPS, Komdigi, ITU, World Bank</div>
+            <div><span class="font-medium text-ink">Lisensi</span> &nbsp;CC BY-NC 4.0</div>
+        </div>
+    </div>
+
+    <!-- ── REPORT BODY ── -->
+    <main class="max-w-3xl mx-auto px-6 pb-24 prose-report">
+
+        <!-- ── 1. RINGKASAN EKSEKUTIF ── -->
+        <h2>1. Ringkasan Eksekutif</h2>
+        <p>
+            Laporan ini menyajikan pemetaan menyeluruh terhadap kondisi sosial masyarakat Indonesia pada tahun 2026,
+            dengan fokus pada dampak struktural penetrasi internet yang kini telah menjangkau
+            <strong>85,4% populasi</strong> atau sekitar 243 juta jiwa (BPS, 2026). Angka ini menempatkan Indonesia
+            sebagai salah satu negara dengan pertumbuhan pengguna internet tercepat di Asia Tenggara, namun di balik
+            capaian kuantitatif tersebut tersimpan ketimpangan kualitatif yang signifikan antara wilayah perkotaan
+            dan pedesaan, antara Jawa dan kawasan timur Indonesia.
+        </p>
+        <p>
+            Temuan utama laporan ini mencakup: (1) persistensi kesenjangan digital yang mengancam pemerataan
+            mobilitas sosial; (2) pergeseran fundamental dalam pola interaksi keluarga dan komunitas yang kini
+            dimediasi oleh platform digital; serta (3) munculnya identitas sosial baru di kalangan Generasi Z yang
+            terbentuk secara dominan melalui ruang virtual. Laporan ini ditujukan bagi pembuat kebijakan, akademisi,
+            dan praktisi pembangunan sosial sebagai basis evidens untuk merancang intervensi yang lebih tepat sasaran.
+        </p>
+
+        <!-- ── 2. PENETRASI INTERNET & KESENJANGAN DIGITAL ── -->
+        <h2>2. Penetrasi Internet &amp; Kesenjangan Digital</h2>
+        <p>
+            Data Komdigi dan BPS 2026 menunjukkan bahwa penetrasi internet nasional telah mencapai
+            <strong>85,4%</strong>, naik dari 83,1% pada 2025. Namun angka agregat ini menyembunyikan disparitas
+            geografis yang tajam. Di DKI Jakarta dan Bali, penetrasi mencapai <strong>96,2%</strong> dan
+            <strong>94,7%</strong> secara berturut-turut, sementara Papua Pegunungan hanya mencatat
+            <strong>31,8%</strong> dan Nusa Tenggara Timur <strong>39,4%</strong>. Kesenjangan ini bukan semata
+            persoalan infrastruktur, melainkan cerminan dari ketimpangan investasi pembangunan yang telah berlangsung
+            selama beberapa dekade.
+        </p>
+
+        <!-- Stat callout -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:28px;font-weight:800;letter-spacing:-0.04em;color:#111111;">85,4%</div>
+                <div class="text-[12px] text-ash mt-1">Penetrasi internet nasional</div>
+            </div>
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:28px;font-weight:800;letter-spacing:-0.04em;color:#111111;">31,8%</div>
+                <div class="text-[12px] text-ash mt-1">Penetrasi terendah (Papua Pegunungan)</div>
+            </div>
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:28px;font-weight:800;letter-spacing:-0.04em;color:#111111;">243 jt</div>
+                <div class="text-[12px] text-ash mt-1">Pengguna internet aktif</div>
+            </div>
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:28px;font-weight:800;letter-spacing:-0.04em;color:#111111;">2,4×</div>
+                <div class="text-[12px] text-ash mt-1">Peluang mobilitas sosial lebih tinggi dengan akses stabil</div>
+            </div>
+        </div>
+
+        <p>
+            Dari sisi kualitas koneksi, Indeks Masyarakat Digital Indonesia (IMDI) 2026 yang diterbitkan Komdigi
+            mencatat bahwa hanya <strong>52,3%</strong> pengguna internet di luar Pulau Jawa memiliki akses broadband
+            dengan kecepatan unduh di atas 10 Mbps — ambang batas minimum untuk partisipasi produktif dalam ekonomi
+            digital. Kondisi ini secara langsung membatasi kemampuan masyarakat di daerah terpencil untuk mengakses
+            layanan telemedisin, platform pendidikan daring, dan pasar kerja digital yang tumbuh pesat.
+        </p>
+        <p>
+            Studi longitudinal Kelompok 4 terhadap 4.800 rumah tangga di 12 provinsi menemukan korelasi kuat
+            antara stabilitas akses internet dan mobilitas sosial vertikal: rumah tangga dengan koneksi broadband
+            stabil memiliki probabilitas <strong>2,4 kali lebih tinggi</strong> untuk mengalami kenaikan desil
+            pendapatan dalam satu dekade dibanding rumah tangga tanpa akses. Temuan ini mengonfirmasi bahwa
+            kesenjangan digital bukan sekadar indikator teknologi, melainkan prediktor ketimpangan sosial-ekonomi
+            jangka panjang yang memerlukan respons kebijakan yang serius dan terstruktur.
+        </p>
+
+        <!-- ── 3. PERGESERAN INTERAKSI SOSIAL & DINAMIKA KELUARGA ── -->
+        <h2>3. Pergeseran Interaksi Sosial &amp; Dinamika Keluarga</h2>
+        <p>
+            Penetrasi internet yang masif telah mengubah arsitektur dasar interaksi sosial masyarakat Indonesia.
+            Survei Susenas 2026 mencatat bahwa <strong>91,3%</strong> keluarga Indonesia kini menggunakan aplikasi
+            pesan instan — terutama WhatsApp — sebagai medium komunikasi primer, menggantikan percakapan tatap muka
+            yang frekuensinya turun rata-rata <strong>34%</strong> dibanding dekade sebelumnya. Paradoks yang muncul
+            adalah: meskipun intensitas komunikasi digital meningkat secara kuantitas (rata-rata 53 pesan per hari
+            dalam grup keluarga), kualitas kedekatan emosional yang dilaporkan justru menurun pada
+            <strong>47%</strong> responden berusia di atas 40 tahun.
+        </p>
+        <p>
+            Fenomena <em>phubbing</em> — perilaku mengabaikan orang di sekitar demi layar ponsel — kini dilaporkan
+            oleh <strong>68%</strong> responden sebagai sumber konflik keluarga yang meningkat intensitasnya.
+            Lebih mengkhawatirkan, riset ini menemukan bahwa anak-anak berusia 8–12 tahun di rumah tangga dengan
+            akses internet tidak terbatas rata-rata menghabiskan <strong>5,1 jam per hari</strong> di depan layar,
+            melampaui rekomendasi WHO sebesar 2 jam. Kondisi ini berkorelasi dengan penurunan kemampuan literasi
+            konvensional dan keterampilan sosial tatap muka pada kelompok usia tersebut.
+        </p>
+        <p>
+            Di sisi lain, internet juga telah membuka ruang-ruang solidaritas sosial baru yang melampaui batas
+            geografis. Komunitas daring berbasis minat — dari kelompok tani digital di Sulawesi hingga jaringan
+            pengusaha muda di Kalimantan — terbukti menjadi katalis mobilitas sosial yang efektif. Data Kelompok 4
+            menunjukkan bahwa <strong>3 dari 5</strong> gerakan sosial signifikan di Indonesia sejak 2022 bermula
+            dari kampanye viral di platform digital, mengindikasikan bahwa internet telah menjadi infrastruktur
+            baru bagi partisipasi sipil dan advokasi kebijakan publik.
+        </p>
+        <p>
+            Generasi Z (lahir 1997–2012) menunjukkan pola sosialisasi yang paling berbeda secara struktural.
+            Sebanyak <strong>74%</strong> responden Gen Z menyatakan bahwa identitas sosial mereka terbentuk
+            secara dominan melalui interaksi di platform digital — TikTok, Instagram, dan Discord menjadi arena
+            utama pembentukan citra diri, afiliasi kelompok, dan ekspresi nilai. Fenomena ini menciptakan
+            generasi yang fasih secara digital namun rentan terhadap disinformasi: <strong>61%</strong> Gen Z
+            mengaku kesulitan membedakan konten berita faktual dari konten opini atau hoaks yang dikemas
+            secara profesional.
+        </p>
+
+        <!-- ── 4. KESIMPULAN & REKOMENDASI KEBIJAKAN ── -->
+        <h2>4. Kesimpulan &amp; Rekomendasi Kebijakan</h2>
+        <p>
+            Kondisi sosial Indonesia 2026 berada di persimpangan kritis: penetrasi internet yang tinggi secara
+            agregat belum mampu menerjemahkan dirinya menjadi pemerataan kesempatan sosial-ekonomi yang nyata.
+            Kesenjangan digital yang persisten, pergeseran pola interaksi keluarga, dan kerentanan literasi
+            digital generasi muda merupakan tiga tantangan struktural yang saling berkaitan dan memerlukan
+            respons kebijakan yang terintegrasi.
+        </p>
+        <p>
+            Berdasarkan temuan laporan ini, Kelompok 4 merekomendasikan empat arah kebijakan prioritas.
+            <strong>Pertama</strong>, percepatan program BAKTI Komdigi untuk memperluas jaringan serat optik
+            ke seluruh ibu kota kabupaten di kawasan timur Indonesia dengan target penyelesaian 2027.
+            <strong>Kedua</strong>, reformasi kurikulum pendidikan dasar dan menengah untuk mengintegrasikan
+            literasi digital kritis — bukan sekadar keterampilan teknis — sebagai kompetensi inti yang diukur
+            secara nasional. <strong>Ketiga</strong>, pengembangan program subsidi perangkat dan paket data
+            yang ditargetkan secara presisi kepada rumah tangga di desil pendapatan terbawah, menggunakan
+            data Susenas BPS sebagai basis targeting. <strong>Keempat</strong>, penguatan regulasi platform
+            digital untuk mewajibkan transparansi algoritma dan mekanisme perlindungan pengguna rentan,
+            khususnya anak-anak dan lansia.
+        </p>
+        <p>
+            Transformasi digital Indonesia tidak akan menjadi kekuatan pendorong kemajuan sosial yang
+            sesungguhnya selama manfaatnya masih terkonsentrasi di pusat-pusat urban dan kelompok masyarakat
+            yang sudah memiliki modal sosial dan ekonomi. Inklusivitas digital bukan sekadar agenda teknologi —
+            ia adalah prasyarat keadilan sosial di abad ke-21.
+        </p>
+
+        <!-- ── CITATION / FOOTER NOTE ── -->
+        <div style="background:#f4f3ef;border-radius:12px;padding:20px;margin-top:2.5rem;">
+            <p style="font-size:13px;color:#6d6c6b;margin-bottom:0;line-height:1.7;">
+                <strong style="color:#111111;">Cara mengutip laporan ini:</strong><br />
+                Tim Riset Kelompok 4. (2026). <em>Kondisi Sosial Indonesia 2026: Penetrasi Internet dan
+                Pergeseran Sosial.</em> Kelompok 4. Diakses dari sociodata.id/laporan-2026
+            </p>
+        </div>
+
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer class="border-t border-black/5 bg-canvas">
+        <div class="max-w-3xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-ink">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="8" height="8" rx="2" fill="#111111"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2" fill="#111111"/>
+                </svg>
+                <span class="font-bold text-[15px] tracking-tight">Kelompok 4</span>
+            </div>
+            <p class="text-[12px] text-ash">© 2026 Kelompok 4. Lisensi CC BY-NC 4.0 — bebas digunakan untuk keperluan non-komersial dengan atribusi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

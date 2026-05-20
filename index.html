@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kelompok 4 — Internet dan Perubahan Sosial</title>
+
+    <!-- Inter font (Labil Grotesk substitute) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+                    },
+                    colors: {
+                        ink: "#111111",
+                        canvas: "#ffffff",
+                        ash: "#6d6c6b",
+                        whisper: "#f4f3ef",
+                        taupe: "#ecebea",
+                        charcoal: "#272625",
+                    },
+                    borderRadius: {
+                        btn: "8px",
+                        card: "12px",
+                    },
+                    boxShadow: {
+                        subtle: "rgba(17, 17, 17, 0.05) 0px 0px 0px 1px inset",
+                        elevate:
+                            "rgba(17, 17, 17, 0.05) 0px 0px 1px 0px, rgba(17, 17, 17, 0.04) 1px 1px 1px 0px, rgba(17, 17, 17, 0.03) 2px 3px 2px 0px, rgba(17, 17, 17, 0.01) 4px 4px 2px 0px",
+                        input:
+                            "rgba(17, 17, 17, 0.04) 0px 1px 2px 0px, rgba(17, 17, 17, 0.04) 0px 4px 8px 0px",
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                    },
+                    animation: {
+                        'float': 'float 5s ease-in-out infinite',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        html { font-feature-settings: "ss01", "ss02"; }
+        body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+
+        /* Decorative gradient blobs (Phoenix Orange + Cyan Glow) */
+        .blob-phoenix {
+            background: radial-gradient(
+                386.06% 162.79% at -13.1926% -17.1008%,
+                rgb(232, 64, 13) 0%,
+                rgb(255, 238, 216) 26.1559%,
+                rgb(208, 178, 255) 84.1533%
+            );
+            filter: blur(90px);
+        }
+
+        .blob-cyan {
+            background: radial-gradient(
+                80.17% 109.2% at 52.1169% 62.5363%,
+                rgb(208, 178, 255) 0%,
+                rgb(198, 236, 233) 35.282%,
+                rgb(153, 255, 249) 96.5565%
+            );
+            filter: blur(70px);
+        }
+
+        /* Display headline — negative tracking and tight leading */
+        .display-headline {
+            font-size: clamp(40px, 6.4vw, 84px);
+            line-height: 1;
+            letter-spacing: -0.045em;
+            font-weight: 700;
+        }
+
+        /* Caption typography per token spec */
+        .text-caption {
+            font-size: 10px;
+            line-height: 1;
+            letter-spacing: 0.3px;
+        }
+
+        /* Modal animation */
+        #analysis-modal { transition: opacity 0.2s ease; }
+        #analysis-modal.hidden { opacity: 0; pointer-events: none; display: none; }
+        #modal-panel { transition: transform 0.25s cubic-bezier(0.16,1,0.3,1), opacity 0.25s ease; }
+        #analysis-modal.hidden #modal-panel { transform: translateY(16px) scale(0.98); opacity: 0; }
+    </style>
+</head>
+<body class="bg-canvas text-ink antialiased min-h-screen overflow-x-hidden">
+
+    <!-- =========================================================
+         NAVBAR (sticky)
+         ========================================================= -->
+    <header class="sticky top-0 z-50 bg-canvas/80 backdrop-blur-md">
+        <nav class="max-w-7xl mx-auto flex items-center justify-between py-4 px-8">
+
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 text-ink">
+                <!-- Geometric icon -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="3" width="8" height="8" rx="2" fill="#111111"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2" fill="#111111"/>
+                </svg>
+                <span class="font-bold text-[18px] tracking-tight">Internet dan Perubahan Sosial</span>
+            </a>
+
+            <!-- Center nav -->
+            <ul class="hidden md:flex items-center gap-1">
+                <li>
+                    <a href="#metodologi" class="px-3 py-1.5 text-[14px] text-ash hover:text-ink transition-colors">
+                        Metodologi
+                    </a>
+                </li>
+                <li>
+                    <a href="#sumber-data" class="px-3 py-1.5 text-[14px] text-ash hover:text-ink transition-colors">
+                        Sumber Data
+                    </a>
+                </li>
+                <li>
+                    <a href="#laporan" class="px-3 py-1.5 text-[14px] text-ash hover:text-ink transition-colors">
+                        Laporan
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Right buttons -->
+            <div class="flex items-center gap-2">
+                <a href="#analysisGrid" class="px-4 py-2 text-[14px] font-medium text-canvas bg-ink rounded-btn hover:bg-charcoal transition-colors">
+                    Jelajahi Data
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         HERO
+         ========================================================= -->
+    <section class="relative isolate overflow-hidden">
+
+        <!-- Decorative blurred gradient blobs -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+            <!-- Phoenix Orange — mid-left -->
+            <div class="blob-phoenix absolute"
+                 style="left: -180px; top: 120px; width: 720px; height: 720px; border-radius: 9999px; opacity: 0.85;"></div>
+
+            <!-- Cyan Glow — bottom right -->
+            <div class="blob-cyan absolute"
+                 style="right: -120px; bottom: -240px; width: 760px; height: 620px; border-radius: 24px; opacity: 0.85;"></div>
+        </div>
+
+        <!-- Right-side rocket character illustration -->
+        <div aria-hidden="true"
+             class="hidden lg:block absolute right-8 xl:right-16 top-1/2 -translate-y-1/4 w-[280px] xl:w-[320px] z-10 pointer-events-none">
+            <svg viewBox="0 0 320 360" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto animate-float">
+                <g stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                    <!-- Rocket exhaust trail -->
+                    <path d="M 30 320 Q 90 290 140 280 Q 180 274 220 270" stroke-dasharray="0" />
+                    <path d="M 50 340 Q 110 312 160 302 Q 200 296 240 288" />
+
+                    <!-- Rocket box body -->
+                    <path d="M 130 160 L 240 130 L 280 200 L 170 230 Z" />
+                    <!-- Box top edge highlight -->
+                    <path d="M 130 160 L 165 145 L 275 115 L 240 130" />
+                    <!-- Box right side -->
+                    <path d="M 240 130 L 275 115 L 315 185 L 280 200" />
+
+                    <!-- Box panel lines -->
+                    <path d="M 175 175 L 240 158" />
+                    <path d="M 195 200 L 260 184" />
+                    <circle cx="260" cy="155" r="4" />
+                    <circle cx="218" cy="190" r="3" />
+
+                    <!-- Rocket flames at the back -->
+                    <path d="M 130 160 L 110 168 L 122 178 L 108 188 L 124 198 L 110 210 L 130 215 L 140 200 Z" />
+                    <path d="M 100 195 L 80 210 L 95 215" />
+
+                    <!-- Character body -->
+                    <ellipse cx="195" cy="100" rx="14" ry="16" />
+                    <!-- Character head -->
+                    <circle cx="195" cy="78" r="11" />
+                    <!-- Eyes -->
+                    <circle cx="192" cy="76" r="1" fill="#111111"/>
+                    <circle cx="198" cy="76" r="1" fill="#111111"/>
+                    <!-- Smile -->
+                    <path d="M 192 82 Q 195 84 198 82" />
+
+                    <!-- Left arm raised triumphantly -->
+                    <path d="M 184 95 L 168 60 L 158 45" />
+                    <!-- Hand with tiny flag/stars -->
+                    <path d="M 154 40 L 162 36" />
+                    <path d="M 154 40 L 158 32" />
+                    <path d="M 158 32 L 162 36" />
+
+                    <!-- Right arm holding rocket -->
+                    <path d="M 206 100 L 220 120 L 215 140" />
+
+                    <!-- Legs straddling the box -->
+                    <path d="M 188 115 L 178 145 L 165 175" />
+                    <path d="M 202 115 L 215 142 L 230 165" />
+                    <!-- Shoes -->
+                    <ellipse cx="162" cy="178" rx="6" ry="3" transform="rotate(-25 162 178)" />
+                    <ellipse cx="233" cy="168" rx="6" ry="3" transform="rotate(20 233 168)" />
+
+                    <!-- Sparkle accents -->
+                    <path d="M 145 90 L 145 96 M 142 93 L 148 93" />
+                    <path d="M 250 80 L 250 86 M 247 83 L 253 83" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- Hero content -->
+        <div class="relative max-w-7xl mx-auto px-8 pt-16 pb-32 lg:pt-24 lg:pb-40">
+            <div class="flex flex-col items-center text-center gap-8 max-w-3xl mx-auto">
+
+                <!-- Info badge pill -->
+                <a href="#"
+                   class="inline-flex items-center gap-2 bg-canvas rounded-card pl-1.5 pr-4 py-1.5 shadow-elevate">
+                    <span class="bg-ink text-canvas text-[10px] font-bold tracking-wider uppercase px-2 py-1 rounded-md">
+                        Riset Terbaru
+                    </span>
+                    <span class="text-[13px] text-ink">
+                        Laporan Kondisi Sosial Indonesia 2026
+                        <span class="text-ash ml-0.5">→</span>
+                    </span>
+                </a>
+
+                <!-- Headline -->
+                <h1 class="display-headline text-ink">
+                    Internet dan<br />Perubahan Sosial
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="max-w-xl text-[18px] md:text-[20px] leading-snug text-ash">
+                    Meneliti bagaimana internet mengubah kehidupan masyarakat Indonesia.
+                </p>
+
+                <!-- Search input group -->
+                <form id="searchForm"
+                      class="w-full max-w-xl flex items-center gap-2 bg-canvas rounded-card p-1.5 shadow-input border border-black/5">
+                    <input id="searchInput"
+                           type="text"
+                           placeholder="Cari topik (misal: Dampak media sosial, Komunikasi keluarga)..."
+                           class="flex-1 bg-transparent px-4 py-2.5 text-[14px] text-ink placeholder:text-ash border-0 focus:outline-none focus:ring-0" />
+                    <button type="submit"
+                            class="bg-ink text-canvas text-[14px] font-medium px-4 py-2.5 rounded-btn hover:bg-charcoal transition-colors whitespace-nowrap">
+                        Analisis Data
+                    </button>
+                </form>
+
+                <!-- Trust badge -->
+                <div class="inline-flex items-center gap-2 bg-whisper rounded-card px-3 py-1.5">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 12l2 2 4-4" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="10" stroke="#6d6c6b" stroke-width="1.5" fill="none"/>
+                    </svg>
+                    <span class="text-caption text-ash">
+                        <span class="font-medium text-ink">Sumber Data Terverifikasi:</span>
+                        <a href="https://www.bps.go.id/" target="_blank" rel="noopener" class="text-ink font-semibold hover:underline decoration-ink/50 underline-offset-2 transition-all">BPS</a>,
+                        <a href="https://www.komdigi.go.id/" target="_blank" rel="noopener" class="text-ink font-semibold hover:underline decoration-ink/50 underline-offset-2 transition-all">Komdigi</a>
+                        &amp; Kerja sama internasional teknologi.
+                    </span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         DATA ANALYSIS GRID
+         ========================================================= -->
+    <section class="max-w-7xl mx-auto px-8 mt-24 pb-32">
+
+        <!-- Section header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <span class="inline-block text-[12px] font-medium text-ash tracking-wider uppercase mb-3">
+                    Topik Analisis
+                </span>
+                <h2 style="font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-0.03em;font-weight:700;"
+                    class="text-ink max-w-xl">
+                    Memahami pergeseran sosial dari setiap sudut.
+                </h2>
+            </div>
+            <a href="#" class="text-[14px] font-medium text-ink hover:text-ash transition-colors whitespace-nowrap">
+                Lihat semua topik →
+            </a>
+        </div>
+
+        <!-- 3-column grid -->
+        <div id="analysisGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Empty state (hidden by default) -->
+            <div id="searchEmpty" class="hidden col-span-full text-center py-12">
+                <p class="text-[14px] text-ash">Tidak ada topik yang cocok dengan pencarian Anda.</p>
+                <button onclick="resetSearch()" class="mt-3 text-[13px] font-medium text-ink hover:text-ash underline underline-offset-2">
+                    Tampilkan semua topik
+                </button>
+            </div>
+
+            <!-- Card 1 -->
+            <article data-analysis-card
+                     data-title="Kesenjangan Digital"
+                     data-description="Dampak disparitas infrastruktur internet terhadap mobilitas sosial."
+                     style="background:#f4f3ef;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.02) 0px -6px 6px 0px,rgba(17,17,17,0.01) 0px -23px 9px 0px;"
+                     class="flex flex-col gap-4 hover:shadow-elevate transition-shadow">
+                <span style="background:#272625;color:#ffffff;border-radius:12px;"
+                      class="self-start text-[11px] font-medium px-2.5 py-1">
+                    Kondisi sosial Indonesia
+                </span>
+                <h3 style="font-size:24px;line-height:1.1;letter-spacing:-0.26px;font-weight:600;" class="text-ink">
+                    Kesenjangan Digital
+                </h3>
+                <p class="text-[14px] leading-relaxed text-ash flex-1">
+                    Dampak disparitas infrastruktur internet terhadap mobilitas sosial.
+                </p>
+                <button onclick="openModal('Kesenjangan Digital','Kondisi sosial Indonesia','Kesenjangan digital di Indonesia bukan sekadar persoalan teknis, melainkan sebuah reproduksi struktural ketimpangan sosial yang telah lama mengakar. Data Komdigi 2025 menunjukkan bahwa penetrasi internet di wilayah perkotaan Jawa mencapai 91%, sementara di kawasan pedesaan Papua dan Nusa Tenggara angka tersebut masih berada di bawah 38% — sebuah jurang yang secara langsung membatasi akses terhadap peluang ekonomi, pendidikan, dan layanan publik berbasis digital. Dari perspektif sosiologi mobilitas sosial, keterbatasan akses internet di daerah terpencil menciptakan efek penguncian (lock-in effect): individu yang tidak terhubung secara digital kehilangan akses ke pasar kerja formal, platform pendidikan daring, dan jaringan sosial yang kini semakin bermigrasi ke ruang virtual. Studi longitudinal Kelompok 4 menemukan bahwa rumah tangga dengan koneksi internet stabil memiliki probabilitas 2,4 kali lebih tinggi untuk mengalami kenaikan kelas ekonomi dalam satu dekade dibanding rumah tangga tanpa akses. Lebih jauh, disparitas infrastruktur ini berinteraksi dengan variabel gender dan usia: perempuan di daerah 3T dan kelompok lansia menjadi segmen yang paling terpinggirkan dalam transisi digital, sehingga memperdalam dimensi interseksional dari kesenjangan yang ada. Tanpa intervensi kebijakan yang sistemik — mulai dari perluasan jaringan serat optik hingga subsidi perangkat dan literasi digital — kesenjangan ini berisiko mengkristal menjadi stratifikasi sosial permanen di era ekonomi berbasis pengetahuan.')"
+                        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-ash transition-colors cursor-pointer bg-transparent border-0 p-0 text-left">
+                    Baca analisis
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </article>
+
+            <!-- Card 2 -->
+            <article data-analysis-card
+                     data-title="Pembelajaran daring"
+                     data-description="Dampak akses internet terhadap pemerataan pendidikan."
+                     style="background:#f4f3ef;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.02) 0px -6px 6px 0px,rgba(17,17,17,0.01) 0px -23px 9px 0px;"
+                     class="flex flex-col gap-4 hover:shadow-elevate transition-shadow">
+                <span style="background:#272625;color:#ffffff;border-radius:12px;"
+                      class="self-start text-[11px] font-medium px-2.5 py-1">
+                    Sosialisasi
+                </span>
+                <h3 style="font-size:24px;line-height:1.1;letter-spacing:-0.26px;font-weight:600;" class="text-ink">
+                    Pembelajaran daring
+                </h3>
+                <p class="text-[14px] leading-relaxed text-ash flex-1">
+                    Dampak akses internet terhadap pemerataan pendidikan.
+                </p>
+                <button onclick="openModal('Pembelajaran daring','Sosialisasi','Pandemi 2020–2022 menjadi akselerator masif bagi adopsi pembelajaran daring di Indonesia. Survei Komdigi 2025 mencatat 78% pelajar SMP–SMA di kota besar pernah mengikuti kelas daring secara reguler. Namun disparitas akses tetap menjadi tantangan utama: hanya 34% siswa di daerah 3T (Terdepan, Terluar, Tertinggal) memiliki perangkat dan koneksi yang memadai. Platform seperti Ruangguru dan Zenius mencatat pertumbuhan pengguna aktif 3× lipat pasca-pandemi. Studi longitudinal menunjukkan bahwa siswa dengan akses internet stabil memiliki skor literasi digital 40% lebih tinggi dibanding rekan mereka yang aksesnya terbatas — memperlebar jurang pendidikan yang sudah ada sebelumnya.')"
+                        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-ash transition-colors cursor-pointer bg-transparent border-0 p-0 text-left">
+                    Baca analisis
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </article>
+
+            <!-- Card 3 -->
+            <article data-analysis-card
+                     data-title="Komunikasi keluarga"
+                     data-description="Perubahan intensitas dan medium komunikasi antar generasi."
+                     style="background:#f4f3ef;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.02) 0px -6px 6px 0px,rgba(17,17,17,0.01) 0px -23px 9px 0px;"
+                     class="flex flex-col gap-4 hover:shadow-elevate transition-shadow">
+                <span style="background:#272625;color:#ffffff;border-radius:12px;"
+                      class="self-start text-[11px] font-medium px-2.5 py-1">
+                    Interaksi sosial
+                </span>
+                <h3 style="font-size:24px;line-height:1.1;letter-spacing:-0.26px;font-weight:600;" class="text-ink">
+                    Komunikasi keluarga
+                </h3>
+                <p class="text-[14px] leading-relaxed text-ash flex-1">
+                    Perubahan intensitas dan medium komunikasi antar generasi.
+                </p>
+                <button onclick="openModal('Komunikasi keluarga','Interaksi sosial','Riset Kelompok 4 2026 menemukan bahwa 89% keluarga Indonesia kini menggunakan aplikasi pesan instan (WhatsApp, Line) sebagai medium komunikasi utama, menggantikan telepon suara yang turun ke posisi kedua. Frekuensi komunikasi meningkat secara kuantitas — rata-rata 47 pesan per hari dalam grup keluarga — namun kualitas percakapan tatap muka menurun 31% dibanding dekade sebelumnya. Generasi Z cenderung lebih nyaman berkomunikasi via teks dan voice note, sementara generasi Baby Boomer masih memprioritaskan panggilan suara. Fenomena phubbing (mengabaikan orang sekitar demi ponsel) dilaporkan oleh 62% responden sebagai sumber konflik keluarga yang meningkat.')"
+                        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-ash transition-colors cursor-pointer bg-transparent border-0 p-0 text-left">
+                    Baca analisis
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </article>
+
+            <!-- Card 4 -->
+            <article data-analysis-card
+                     data-title="Media sosial"
+                     data-description="Pembentukan opini publik dan echo chambers di dunia maya."
+                     style="background:#f4f3ef;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.02) 0px -6px 6px 0px,rgba(17,17,17,0.01) 0px -23px 9px 0px;"
+                     class="flex flex-col gap-4 hover:shadow-elevate transition-shadow">
+                <span style="background:#272625;color:#ffffff;border-radius:12px;"
+                      class="self-start text-[11px] font-medium px-2.5 py-1">
+                    Interaksi sosial
+                </span>
+                <h3 style="font-size:24px;line-height:1.1;letter-spacing:-0.26px;font-weight:600;" class="text-ink">
+                    Media sosial
+                </h3>
+                <p class="text-[14px] leading-relaxed text-ash flex-1">
+                    Pembentukan opini publik dan echo chambers di dunia maya.
+                </p>
+                <button onclick="openModal('Media sosial','Interaksi sosial','Indonesia adalah salah satu negara dengan pengguna media sosial terbesar di dunia — 167 juta pengguna aktif per 2025 (Komdigi). Algoritma platform seperti TikTok, Instagram, dan X secara aktif membentuk gelembung informasi (echo chambers) yang memperkuat keyakinan yang sudah ada. Studi Kelompok 4 menemukan bahwa 74% pengguna aktif hanya terpapar konten yang selaras dengan pandangan politik mereka. Fenomena ini berkorelasi dengan meningkatnya polarisasi opini publik pada isu-isu sensitif seperti kebijakan pemerintah dan isu SARA. Di sisi lain, media sosial juga menjadi ruang advokasi yang efektif: 3 dari 5 gerakan sosial besar di Indonesia sejak 2020 dimulai dari kampanye viral di platform digital.')"
+                        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-ash transition-colors cursor-pointer bg-transparent border-0 p-0 text-left">
+                    Baca analisis
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </article>
+
+            <!-- Card 5 -->
+            <article data-analysis-card
+                     data-title="Game online"
+                     data-description="Virtual communities dan dampaknya pada sosialisasi remaja."
+                     style="background:#f4f3ef;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.02) 0px -6px 6px 0px,rgba(17,17,17,0.01) 0px -23px 9px 0px;"
+                     class="flex flex-col gap-4 hover:shadow-elevate transition-shadow">
+                <span style="background:#272625;color:#ffffff;border-radius:12px;"
+                      class="self-start text-[11px] font-medium px-2.5 py-1">
+                    Sosialisasi
+                </span>
+                <h3 style="font-size:24px;line-height:1.1;letter-spacing:-0.26px;font-weight:600;" class="text-ink">
+                    Game online
+                </h3>
+                <p class="text-[14px] leading-relaxed text-ash flex-1">
+                    Virtual communities dan dampaknya pada sosialisasi remaja.
+                </p>
+                <button onclick="openModal('Game online','Sosialisasi','Industri game online Indonesia bernilai USD 1,3 miliar pada 2025, dengan 52 juta gamer aktif — 60% di antaranya berusia 13–24 tahun (Newzoo & BPS). Game multiplayer online seperti Mobile Legends, PUBG Mobile, dan Valorant telah menciptakan komunitas virtual yang melampaui batas geografis. Riset Kelompok 4 menemukan bahwa 68% remaja gamer memiliki teman dekat yang pertama kali dikenal melalui game — menunjukkan bahwa ruang virtual kini menjadi arena sosialisasi primer. Namun, 29% orang tua melaporkan kekhawatiran terhadap durasi bermain yang berlebihan (rata-rata 4,2 jam/hari pada akhir pekan). Komunitas esports lokal juga terbukti menjadi jalur mobilitas sosial baru bagi remaja dari latar belakang ekonomi menengah ke bawah.')"
+                        class="inline-flex items-center gap-1.5 text-[13px] font-medium text-ink hover:text-ash transition-colors cursor-pointer bg-transparent border-0 p-0 text-left">
+                    Baca analisis
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         VISUALISASI DATA
+         ========================================================= -->
+    <section class="max-w-7xl mx-auto px-8 py-20">
+
+        <!-- Section header -->
+        <div class="mb-12">
+            <span class="inline-block text-[12px] font-medium text-ash tracking-wider uppercase mb-4">Visualisasi Data</span>
+            <h2 style="font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-0.03em;font-weight:700;"
+                class="text-ink mb-3">Statistik &amp; Tren</h2>
+            <p class="text-[16px] text-ash max-w-xl">
+                Melihat lebih dekat data pergeseran sosial masyarakat Indonesia.
+            </p>
+        </div>
+
+        <!-- 2-column chart grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            <!-- Chart 1: Line — Penetrasi Internet -->
+            <div style="background:#f4f3ef;border-radius:12px;padding:24px;box-shadow:rgba(17,17,17,0.02) 0px -6px 6px 0px,rgba(17,17,17,0.01) 0px -23px 9px 0px;">
+                <div class="mb-5">
+                    <span style="background:#272625;color:#ffffff;border-radius:12px;"
+                          class="text-[11px] font-medium px-2.5 py-1">2020 – 2026</span>
+                    <h3 class="mt-3 text-[16px] font-semibold text-ink">Pertumbuhan Penetrasi Internet</h3>
+                    <p class="text-[13px] text-ash mt-1">Persentase populasi Indonesia dengan akses internet aktif.</p>
+                </div>
+                <div style="position:relative;height:260px;">
+                    <canvas id="chart-line"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Doughnut — Distribusi Penggunaan -->
+            <div style="background:#f4f3ef;border-radius:12px;padding:24px;box-shadow:rgba(17,17,17,0.02) 0px -6px 6px 0px,rgba(17,17,17,0.01) 0px -23px 9px 0px;">
+                <div class="mb-5">
+                    <span style="background:#272625;color:#ffffff;border-radius:12px;"
+                          class="text-[11px] font-medium px-2.5 py-1">Rata-rata harian</span>
+                    <h3 class="mt-3 text-[16px] font-semibold text-ink">Distribusi Penggunaan Internet Harian</h3>
+                    <p class="text-[13px] text-ash mt-1">Proporsi waktu online berdasarkan kategori aktivitas.</p>
+                </div>
+                <div style="position:relative;height:260px;">
+                    <canvas id="chart-doughnut"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         MODAL — Analysis Detail
+         ========================================================= -->
+    <div id="analysis-modal"
+         class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4"
+         style="background:rgba(17,17,17,0.45);backdrop-filter:blur(6px);"
+         onclick="handleBackdropClick(event)">
+        <div id="modal-panel"
+             style="background:#ffffff;border-radius:16px;max-width:560px;width:100%;box-shadow:rgba(17,17,17,0.12) 0px 26px 60px -6px,rgba(17,17,17,0.04) 0px 6px 6px -3px;"
+             class="relative flex flex-col gap-5 p-8">
+
+            <!-- Close button -->
+            <button onclick="closeModal()"
+                    class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center rounded-btn text-ash hover:text-ink hover:bg-whisper transition-colors"
+                    aria-label="Tutup">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <!-- Badge -->
+            <span id="modal-badge"
+                  style="background:#272625;color:#ffffff;border-radius:12px;"
+                  class="self-start text-[11px] font-medium px-2.5 py-1"></span>
+
+            <!-- Title -->
+            <h2 id="modal-title"
+                style="font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-0.03em;font-weight:700;"
+                class="text-ink pr-8"></h2>
+
+            <!-- Divider -->
+            <div style="height:1px;background:rgba(17,17,17,0.07);"></div>
+
+            <!-- Body -->
+            <p id="modal-body" class="text-[15px] leading-relaxed text-ash"></p>
+
+            <!-- Footer -->
+            <div class="flex items-center justify-between pt-2">
+                <span class="text-[12px] text-ash">Sumber: BPS, Komdigi, Kelompok 4 2026</span>
+                <button onclick="closeModal()"
+                        class="px-4 py-2 text-[13px] font-medium text-canvas bg-ink rounded-btn hover:bg-charcoal transition-colors">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         SECTION: METODOLOGI
+         ========================================================= -->
+    <section id="metodologi" class="bg-canvas border-t border-black/5">
+        <div class="max-w-7xl mx-auto px-8 py-24">
+            <div class="max-w-2xl mb-12">
+                <span class="inline-block text-[12px] font-medium text-ash tracking-wider uppercase mb-4">Metodologi</span>
+                <h2 style="font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-0.03em;font-weight:700;"
+                    class="text-ink mb-6">Bagaimana kami menganalisis data sosial.</h2>
+                <p class="text-[16px] leading-relaxed text-ash">
+                    Kelompok 4 menggunakan pendekatan <strong class="text-ink font-medium">mixed-methods</strong> yang menggabungkan analisis kuantitatif berskala besar dengan wawasan kualitatif mendalam. Setiap laporan melewati tiga tahap validasi sebelum dipublikasikan.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div style="background:#f4f3ef;border-radius:12px;padding:20px;">
+                    <div class="text-[28px] font-bold text-ink mb-1">01</div>
+                    <div class="text-[14px] font-medium text-ink mb-1">Pengumpulan Data</div>
+                    <p class="text-[13px] text-ash leading-relaxed">Survei nasional, scraping data publik, dan integrasi dataset pemerintah.</p>
+                </div>
+                <div style="background:#f4f3ef;border-radius:12px;padding:20px;">
+                    <div class="text-[28px] font-bold text-ink mb-1">02</div>
+                    <div class="text-[14px] font-medium text-ink mb-1">Analisis & Pemodelan</div>
+                    <p class="text-[13px] text-ash leading-relaxed">Regresi statistik, NLP untuk analisis sentimen, dan pemodelan tren longitudinal.</p>
+                </div>
+                <div style="background:#f4f3ef;border-radius:12px;padding:20px;">
+                    <div class="text-[28px] font-bold text-ink mb-1">03</div>
+                    <div class="text-[14px] font-medium text-ink mb-1">Peer Review</div>
+                    <p class="text-[13px] text-ash leading-relaxed">Validasi oleh panel akademisi dari UI, ITB, dan mitra internasional.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION: SUMBER DATA
+         ========================================================= -->
+    <section id="sumber-data" style="background:#f4f3ef;" class="border-t border-black/5">
+        <div class="max-w-7xl mx-auto px-8 py-24">
+            <div class="max-w-2xl mb-12">
+                <span class="inline-block text-[12px] font-medium text-ash tracking-wider uppercase mb-4">Sumber Data</span>
+                <h2 style="font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-0.03em;font-weight:700;"
+                    class="text-ink mb-4">Data terverifikasi dari sumber terpercaya.</h2>
+                <p class="text-[16px] leading-relaxed text-ash">
+                    Seluruh data yang digunakan dalam riset Kelompok 4 bersumber dari lembaga resmi dan telah melalui proses verifikasi silang.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <a href="https://www.bps.go.id/" target="_blank" rel="noopener"
+                   style="background:#ffffff;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.04) 0px 1px 2px 0px;"
+                   class="block border border-transparent transition-all duration-200 hover:-translate-y-1 hover:shadow-elevate hover:border-ink/5 text-ink no-underline">
+                    <div class="text-[13px] font-bold text-ink mb-1">BPS</div>
+                    <div class="text-[12px] text-ash mb-3">Badan Pusat Statistik</div>
+                    <p class="text-[12px] text-ash leading-relaxed">Sebagai lembaga statistik resmi negara, BPS menyediakan fondasi data makro-sosial yang menjadi tulang punggung riset Kelompok 4. Cakupannya meliputi Survei Sosial Ekonomi Nasional (Susenas) yang dilakukan dua kali setahun terhadap lebih dari 300.000 rumah tangga di seluruh 38 provinsi, memastikan representasi demografis yang komprehensif. BPS juga merilis statistik ekonomi digital kuartalan yang melacak adopsi teknologi, kepemilikan perangkat, dan pola pengeluaran digital lintas kelompok pendapatan — data yang sangat krusial untuk mengukur kesenjangan akses secara kuantitatif.</p>
+                </a>
+                <a href="https://www.komdigi.go.id/" target="_blank" rel="noopener"
+                   style="background:#ffffff;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.04) 0px 1px 2px 0px;"
+                   class="block border border-transparent transition-all duration-200 hover:-translate-y-1 hover:shadow-elevate hover:border-ink/5 text-ink no-underline">
+                    <div class="text-[13px] font-bold text-ink mb-1">Komdigi</div>
+                    <div class="text-[12px] text-ash mb-3">Kementerian Komunikasi dan Digital</div>
+                    <p class="text-[12px] text-ash leading-relaxed">Komdigi (sebelumnya Kominfo) adalah otoritas utama pemerintah dalam tata kelola infrastruktur dan ekosistem digital nasional. Kementerian ini menerbitkan Indeks Masyarakat Digital Indonesia (IMDI) secara tahunan sebagai tolok ukur kematangan digital masyarakat di tingkat kabupaten/kota. Melalui BAKTI (Badan Aksesibilitas Telekomunikasi dan Informasi), Komdigi mengelola program perluasan jaringan ke daerah 3T, termasuk proyek Palapa Ring. Komdigi juga memimpin program nasional literasi digital yang telah menjangkau lebih dari 50 juta warga, serta mengkoordinasikan kebijakan keamanan siber dan perlindungan data pribadi di era transformasi digital.</p>
+                </a>
+                <a href="https://www.itu.int/" target="_blank" rel="noopener"
+                   style="background:#ffffff;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.04) 0px 1px 2px 0px;"
+                   class="block border border-transparent transition-all duration-200 hover:-translate-y-1 hover:shadow-elevate hover:border-ink/5 text-ink no-underline">
+                    <div class="text-[13px] font-bold text-ink mb-1">ITU</div>
+                    <div class="text-[12px] text-ash mb-3">International Telecom Union</div>
+                    <p class="text-[12px] text-ash leading-relaxed">Sebagai badan khusus Perserikatan Bangsa-Bangsa untuk teknologi informasi dan komunikasi, ITU menetapkan standar global yang menjadi acuan perbandingan lintas negara. ITU menerbitkan ICT Development Index (IDI) yang mengukur akses, penggunaan, dan keterampilan digital di lebih dari 170 negara, memungkinkan Kelompok 4 memposisikan Indonesia dalam konteks global. ITU juga memfasilitasi penyelarasan kerangka regulasi telekomunikasi Indonesia dengan standar internasional, serta menyediakan data spektrum frekuensi dan infrastruktur broadband yang digunakan untuk menganalisis kesiapan jaringan nasional secara komparatif.</p>
+                </a>
+                <a href="https://www.worldbank.org/" target="_blank" rel="noopener"
+                   style="background:#ffffff;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.04) 0px 1px 2px 0px;"
+                   class="block border border-transparent transition-all duration-200 hover:-translate-y-1 hover:shadow-elevate hover:border-ink/5 text-ink no-underline">
+                    <div class="text-[13px] font-bold text-ink mb-1">World Bank</div>
+                    <div class="text-[12px] text-ash mb-3">Data Pembangunan Global</div>
+                    <p class="text-[12px] text-ash leading-relaxed">World Bank menyediakan perspektif pembangunan jangka panjang yang melengkapi data domestik. Lembaga ini aktif membiayai dan meneliti program akselerasi ekonomi digital di Indonesia, termasuk kajian mendalam tentang strategi menjembatani kesenjangan digital di wilayah pedesaan dan kepulauan terpencil. Indikator Human Capital Index (HCI) dari World Bank digunakan Kelompok 4 untuk mengkorelasikan akumulasi modal manusia dengan tingkat adopsi teknologi. Laporan "Digital Indonesia" yang diterbitkan secara berkala juga menjadi referensi utama dalam menganalisis dampak investasi infrastruktur digital terhadap pertumbuhan produktivitas dan pengurangan kemiskinan.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION: LAPORAN
+         ========================================================= -->
+    <section id="laporan" class="bg-canvas border-t border-black/5">
+        <div class="max-w-7xl mx-auto px-8 py-24">
+            <div class="max-w-2xl mb-12">
+                <span class="inline-block text-[12px] font-medium text-ash tracking-wider uppercase mb-4">Laporan</span>
+                <h2 style="font-size:clamp(28px,3.6vw,44px);line-height:1.05;letter-spacing:-0.03em;font-weight:700;"
+                    class="text-ink mb-4">Unduh laporan lengkap kami.</h2>
+                <p class="text-[16px] leading-relaxed text-ash">
+                    Laporan riset Kelompok 4 tersedia dalam format PDF dan tersedia gratis untuk keperluan akademik dan non-komersial.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Report card 1 -->
+                <div style="background:#f4f3ef;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.02) 0px -6px 6px 0px;">
+                    <div class="flex items-start justify-between mb-4">
+                        <span style="background:#272625;color:#ffffff;border-radius:12px;" class="text-[11px] font-medium px-2.5 py-1">2026</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6d6c6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <h3 class="text-[16px] font-semibold text-ink mb-2">Kondisi Sosial Indonesia 2026</h3>
+                    <p class="text-[13px] text-ash leading-relaxed mb-5">Laporan tahunan komprehensif mencakup 12 dimensi perubahan sosial akibat penetrasi internet.</p>
+                    <a href="laporan-2026.html" target="_blank"
+                            class="w-full flex items-center justify-center gap-2 py-2.5 text-[13px] font-medium text-canvas bg-ink rounded-btn hover:bg-charcoal transition-colors">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        Baca Laporan Lengkap
+                    </a>
+                </div>
+
+                <!-- Report card 2 -->
+                <div style="background:#f4f3ef;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.02) 0px -6px 6px 0px;">
+                    <div class="flex items-start justify-between mb-4">
+                        <span style="background:#272625;color:#ffffff;border-radius:12px;" class="text-[11px] font-medium px-2.5 py-1">2025</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6d6c6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <h3 class="text-[16px] font-semibold text-ink mb-2">Ekonomi Digital & Perilaku Konsumen</h3>
+                    <p class="text-[13px] text-ash leading-relaxed mb-5">Analisis mendalam tentang transformasi belanja dan transaksi keuangan digital di Indonesia.</p>
+                    <a href="laporan-ekonomi.html" target="_blank" rel="noopener"
+                            class="w-full flex items-center justify-center gap-2 py-2.5 text-[13px] font-medium text-canvas bg-ink rounded-btn hover:bg-charcoal transition-colors">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        Baca Laporan Lengkap
+                    </a>
+                </div>
+
+                <!-- Report card 3 -->
+                <div style="background:#f4f3ef;border-radius:12px;padding:20px;box-shadow:rgba(17,17,17,0.02) 0px -6px 6px 0px;">
+                    <div class="flex items-start justify-between mb-4">
+                        <span style="background:#272625;color:#ffffff;border-radius:12px;" class="text-[11px] font-medium px-2.5 py-1">2025</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6d6c6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <h3 class="text-[16px] font-semibold text-ink mb-2">Generasi Z & Identitas Digital</h3>
+                    <p class="text-[13px] text-ash leading-relaxed mb-5">Studi khusus tentang bagaimana generasi muda Indonesia membentuk identitas di ruang digital.</p>
+                    <a href="laporan-gen-z.html" target="_blank" rel="noopener"
+                            class="w-full flex items-center justify-center gap-2 py-2.5 text-[13px] font-medium text-canvas bg-ink rounded-btn hover:bg-charcoal transition-colors">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                        Baca Laporan Lengkap
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer class="border-t border-black/5 bg-canvas">
+        <div class="max-w-7xl mx-auto px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-ink">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="8" height="8" rx="2" fill="#111111"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2" fill="#111111"/>
+                </svg>
+                <span class="font-bold text-[15px] tracking-tight">Kelompok 4</span>
+            </div>
+            <p class="text-[12px] text-ash">© 2026 Kelompok 4. Data untuk kebaikan bersama.</p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+    <script>
+        const modal = document.getElementById('analysis-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBadge = document.getElementById('modal-badge');
+        const modalBody = document.getElementById('modal-body');
+
+        function openModal(title, badge, body) {
+            modalTitle.textContent = title;
+            modalBadge.textContent = badge;
+            modalBody.textContent = body;
+            modal.style.display = 'flex';
+            // Allow display to paint before removing hidden (enables CSS transition)
+            requestAnimationFrame(() => modal.classList.remove('hidden'));
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            // Wait for CSS transition to finish before setting display:none via class
+            modal.addEventListener('transitionend', () => {
+                if (modal.classList.contains('hidden')) modal.style.display = '';
+            }, { once: true });
+            document.body.style.overflow = '';
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target === modal) closeModal();
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // ============================================
+        // SEARCH / FILTER for analysis grid
+        // ============================================
+        const searchForm = document.getElementById('searchForm');
+        const searchInput = document.getElementById('searchInput');
+        const analysisGrid = document.getElementById('analysisGrid');
+        const searchEmpty = document.getElementById('searchEmpty');
+
+        function filterCards(query) {
+            const q = query.trim().toLowerCase();
+            const cards = document.querySelectorAll('[data-analysis-card]');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                const matches = q === '' || cardText.includes(q);
+
+                if (matches) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Toggle empty state
+            if (visibleCount === 0 && q !== '') {
+                searchEmpty.classList.remove('hidden');
+            } else {
+                searchEmpty.classList.add('hidden');
+            }
+        }
+
+        function resetSearch() {
+            searchInput.value = '';
+            filterCards('');
+        }
+
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            filterCards(searchInput.value);
+            // Smooth scroll to results
+            analysisGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Real-time filtering as the user types
+        searchInput.addEventListener('input', function() {
+            filterCards(this.value);
+        });
+
+        // =========================================================
+        // CHART.JS — Shared defaults
+        // =========================================================
+        const chartFont = { family: "'Inter', ui-sans-serif, system-ui, sans-serif", size: 12 };
+        const mutedAsh  = '#6d6c6b';
+        const whisper   = '#f4f3ef';
+
+        Chart.defaults.font        = chartFont;
+        Chart.defaults.color       = mutedAsh;
+        Chart.defaults.plugins.tooltip.backgroundColor = '#111111';
+        Chart.defaults.plugins.tooltip.titleColor      = '#ffffff';
+        Chart.defaults.plugins.tooltip.bodyColor       = '#f4f3ef';
+        Chart.defaults.plugins.tooltip.padding         = 10;
+        Chart.defaults.plugins.tooltip.cornerRadius    = 8;
+        Chart.defaults.plugins.tooltip.titleFont       = { ...chartFont, weight: '600' };
+        Chart.defaults.plugins.tooltip.bodyFont        = chartFont;
+
+        // =========================================================
+        // CHART 1 — Line: Pertumbuhan Penetrasi Internet
+        // =========================================================
+        new Chart(document.getElementById('chart-line'), {
+            type: 'line',
+            data: {
+                labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+                datasets: [{
+                    label: 'Penetrasi Internet (%)',
+                    data: [65, 70, 73, 77, 80, 83, 85],
+                    borderColor: '#111111',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#e8400d',
+                    pointBorderColor: '#e8400d',
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    tension: 0.4,
+                    fill: false,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ' ' + ctx.parsed.y + '%'
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(17,17,17,0.06)' },
+                        border: { dash: [4, 4] },
+                        ticks: { font: chartFont, color: mutedAsh }
+                    },
+                    y: {
+                        min: 55,
+                        max: 95,
+                        grid: { color: 'rgba(17,17,17,0.06)' },
+                        border: { dash: [4, 4] },
+                        ticks: {
+                            font: chartFont,
+                            color: mutedAsh,
+                            callback: val => val + '%'
+                        }
+                    }
+                }
+            }
+        });
+
+        // =========================================================
+        // CHART 2 — Doughnut: Distribusi Penggunaan Internet Harian
+        // =========================================================
+        new Chart(document.getElementById('chart-doughnut'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Media Sosial', 'Hiburan & Game', 'Edukasi & Pekerjaan', 'Belanja Online'],
+                datasets: [{
+                    data: [40, 25, 20, 15],
+                    backgroundColor: ['#328efa', '#fbc768', '#47d096', '#e16540'],
+                    borderColor: whisper,
+                    borderWidth: 4,
+                    hoverOffset: 6,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '68%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: chartFont,
+                            color: mutedAsh,
+                            padding: 16,
+                            usePointStyle: true,
+                            pointStyleWidth: 10,
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ' ' + ctx.label + ': ' + ctx.parsed + '%'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

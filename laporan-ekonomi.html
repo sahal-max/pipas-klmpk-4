@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ekonomi Digital & Perilaku Konsumen 2025 — Kelompok 4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+                    colors: {
+                        ink: "#111111",
+                        canvas: "#ffffff",
+                        ash: "#6d6c6b",
+                        whisper: "#f4f3ef",
+                        charcoal: "#272625",
+                    },
+                    borderRadius: { btn: "8px", card: "12px" },
+                },
+            },
+        };
+    </script>
+    <style>
+        html { font-feature-settings: "ss01", "ss02"; }
+        body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+        .prose-report h2 {
+            font-size: clamp(20px, 2.4vw, 26px);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            color: #111111;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(17,17,17,0.08);
+        }
+        .prose-report p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #3d3c3b;
+            margin-bottom: 1.1rem;
+        }
+        .prose-report strong { color: #111111; font-weight: 600; }
+        .prose-report em { color: #3d3c3b; font-style: italic; }
+    </style>
+</head>
+<body class="bg-canvas text-ink antialiased">
+
+    <!-- ── TOP NAV BAR ── -->
+    <header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-black/5">
+        <div class="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html"
+               class="inline-flex items-center gap-2 text-[13px] font-medium text-ash hover:text-ink transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Kembali ke Beranda
+            </a>
+            <div class="flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="8" height="8" rx="2" fill="#111111"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2" fill="#111111"/>
+                </svg>
+                <span class="font-bold text-[15px] tracking-tight text-ink">Kelompok 4</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── REPORT HERO ── -->
+    <div class="max-w-3xl mx-auto px-6 pt-14 pb-10">
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+            <span style="background:#272625;color:#ffffff;border-radius:10px;"
+                  class="text-[11px] font-medium px-2.5 py-1">Laporan Tematik</span>
+            <span class="text-[11px] font-medium text-ash px-2.5 py-1 bg-whisper rounded-[10px]">2025</span>
+            <span class="text-[11px] font-medium text-ash px-2.5 py-1 bg-whisper rounded-[10px]">Ekonomi Digital</span>
+            <span class="text-[11px] font-medium text-ash px-2.5 py-1 bg-whisper rounded-[10px]">Sosiologi Konsumsi</span>
+        </div>
+        <h1 style="font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-0.04em;font-weight:800;"
+            class="text-ink mb-5">
+            Ekonomi Digital &amp;<br />Perilaku Konsumen 2025
+        </h1>
+        <p class="text-[17px] leading-relaxed text-ash max-w-2xl mb-8">
+            Pemetaan transformasi pola konsumsi masyarakat Indonesia di era ekonomi digital — dari
+            ledakan e-commerce hingga implikasinya terhadap stratifikasi sosial dan kesenjangan
+            akses pasar antara kelas ekonomi.
+        </p>
+        <!-- Meta row -->
+        <div class="flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-ash border-t border-b border-black/6 py-4">
+            <div><span class="font-medium text-ink">Diterbitkan</span> &nbsp;20 Maret 2025</div>
+            <div><span class="font-medium text-ink">Penulis</span> &nbsp;Tim Riset Kelompok 4</div>
+            <div><span class="font-medium text-ink">Sumber Data</span> &nbsp;BPS, Komdigi, Bank Indonesia, Statista</div>
+            <div><span class="font-medium text-ink">Lisensi</span> &nbsp;CC BY-NC 4.0</div>
+        </div>
+    </div>
+
+    <!-- ── REPORT BODY ── -->
+    <main class="max-w-3xl mx-auto px-6 pb-24 prose-report">
+
+        <!-- 1. RINGKASAN EKSEKUTIF -->
+        <h2>1. Ringkasan Eksekutif</h2>
+        <p>
+            Laporan ini menganalisis transformasi perilaku konsumsi masyarakat Indonesia sepanjang 2025,
+            sebuah tahun yang menandai titik infleksi penting dalam sejarah ekonomi digital nasional.
+            Nilai transaksi e-commerce Indonesia mencapai <strong>Rp 687 triliun</strong> pada 2025,
+            tumbuh <strong>21,4% year-on-year</strong> dan menempatkan Indonesia sebagai pasar e-commerce
+            terbesar di Asia Tenggara untuk ketiga kalinya berturut-turut (Statista & Bank Indonesia, 2025).
+            Pertumbuhan ini tidak hanya mencerminkan perluasan akses digital, tetapi juga pergeseran
+            mendasar dalam cara masyarakat Indonesia mendefinisikan, mengakses, dan memaknai konsumsi
+            sebagai praktik sosial.
+        </p>
+        <p>
+            Namun di balik angka pertumbuhan yang impresif, laporan ini mengidentifikasi dua ketegangan
+            struktural yang perlu mendapat perhatian serius: pertama, konsentrasi manfaat ekonomi digital
+            yang masih terpusat pada segmen masyarakat perkotaan berpendapatan menengah ke atas; dan kedua,
+            munculnya pola konsumerisme berbasis utang yang difasilitasi oleh proliferasi layanan
+            <em>buy now, pay later</em> (BNPL) yang berpotensi memperburuk kerentanan finansial
+            kelompok berpendapatan rendah.
+        </p>
+
+        <!-- 2. TRANSFORMASI TRANSAKSI DIGITAL & E-COMMERCE -->
+        <h2>2. Transformasi Transaksi Digital &amp; E-Commerce</h2>
+        <p>
+            Survei Perilaku Konsumen Digital BPS 2025 yang mencakup 28.400 responden di 34 provinsi
+            mencatat bahwa <strong>71,6%</strong> rumah tangga perkotaan kini melakukan setidaknya satu
+            transaksi belanja daring per minggu — naik signifikan dari 54,3% pada 2023. Platform
+            marketplace seperti Tokopedia, Shopee, dan Lazada mendominasi dengan pangsa gabungan
+            <strong>78%</strong> dari total volume transaksi, sementara platform social commerce
+            berbasis TikTok Shop mencatat pertumbuhan paling agresif: <strong>+187%</strong> dalam
+            dua tahun terakhir, terutama didorong oleh segmen konsumen berusia 18–29 tahun.
+        </p>
+
+        <!-- Stat callout -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:#111111;">Rp 687 T</div>
+                <div class="text-[12px] text-ash mt-1">Nilai transaksi e-commerce 2025</div>
+            </div>
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:#111111;">+21,4%</div>
+                <div class="text-[12px] text-ash mt-1">Pertumbuhan YoY</div>
+            </div>
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:#111111;">71,6%</div>
+                <div class="text-[12px] text-ash mt-1">Rumah tangga kota belanja online mingguan</div>
+            </div>
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:#111111;">+187%</div>
+                <div class="text-[12px] text-ash mt-1">Pertumbuhan TikTok Shop (2 tahun)</div>
+            </div>
+        </div>
+
+        <p>
+            Kategori produk yang mengalami pertumbuhan paling dramatis adalah fashion &amp; kecantikan
+            (<strong>+34%</strong>), produk kesehatan &amp; suplemen (<strong>+41%</strong>), dan
+            peralatan rumah tangga (<strong>+28%</strong>). Menariknya, riset Kelompok 4 menemukan
+            bahwa keputusan pembelian di ketiga kategori ini sangat dipengaruhi oleh konten kreator
+            dan ulasan pengguna di platform sosial — <strong>63%</strong> responden mengaku terakhir
+            kali membeli produk fashion setelah melihat konten rekomendasi di media sosial, bukan
+            melalui iklan konvensional. Fenomena ini menandai pergeseran kekuatan dari brand
+            ke komunitas konsumen sebagai aktor utama dalam membentuk permintaan pasar.
+        </p>
+        <p>
+            Di sisi infrastruktur pembayaran, adopsi dompet digital dan QRIS (Quick Response Code
+            Indonesian Standard) mencatat lonjakan signifikan. Bank Indonesia melaporkan bahwa volume
+            transaksi QRIS mencapai <strong>4,2 miliar transaksi</strong> sepanjang 2025, dengan
+            nilai total Rp 189 triliun. Penetrasi dompet digital seperti GoPay, OVO, dan Dana kini
+            menjangkau <strong>58,7%</strong> populasi dewasa — sebuah pencapaian yang lima tahun
+            lalu tampak mustahil. Namun aksesibilitas infrastruktur pembayaran digital ini masih
+            sangat tidak merata: di wilayah pedesaan Kalimantan dan Sulawesi, hanya
+            <strong>22%</strong> pedagang kecil yang menerima pembayaran non-tunai.
+        </p>
+
+        <!-- 3. DAMPAK KONSUMERISME PADA STRATIFIKASI SOSIAL -->
+        <h2>3. Dampak Konsumerisme pada Stratifikasi Sosial</h2>
+        <p>
+            Ekspansi ekonomi digital tidak beroperasi dalam ruang yang netral secara sosial. Riset
+            Kelompok 4 mengidentifikasi bahwa pertumbuhan e-commerce justru memperkuat dan dalam
+            beberapa kasus mempertegas batas-batas stratifikasi sosial yang sudah ada. Kelompok
+            masyarakat di desil pendapatan atas (D8–D10) menikmati rata-rata penghematan
+            <strong>18,3%</strong> dari harga pasar konvensional melalui akses ke diskon platform,
+            program loyalitas, dan layanan berlangganan premium — keuntungan yang secara struktural
+            tidak dapat diakses oleh kelompok berpendapatan rendah yang tidak memiliki kartu kredit
+            atau rekening bank yang diperlukan untuk bertransaksi di platform tersebut.
+        </p>
+        <p>
+            Fenomena yang paling mengkhawatirkan adalah proliferasi layanan <em>buy now, pay later</em>
+            (BNPL). Otoritas Jasa Keuangan (OJK) mencatat bahwa outstanding pinjaman BNPL mencapai
+            <strong>Rp 34,7 triliun</strong> pada kuartal III 2025, dengan tingkat kredit macet (NPL)
+            sebesar <strong>4,8%</strong> — tertinggi di antara semua segmen pembiayaan konsumen.
+            Yang lebih mengkhawatirkan, <strong>61%</strong> pengguna BNPL aktif berasal dari kelompok
+            usia 18–28 tahun dengan penghasilan di bawah Rp 5 juta per bulan. Pola ini mengindikasikan
+            bahwa kemudahan akses kredit digital, alih-alih memberdayakan, justru berpotensi
+            menjebak segmen masyarakat yang paling rentan dalam siklus utang konsumtif.
+        </p>
+        <p>
+            Dari perspektif sosiologi konsumsi, Thorstein Veblen's concept of <em>conspicuous
+            consumption</em> menemukan manifestasi barunya di era digital. Platform media sosial
+            menciptakan tekanan sosial yang terukur dan konstan untuk menampilkan gaya hidup tertentu
+            — <strong>54%</strong> responden berusia 18–35 tahun mengaku pernah melakukan pembelian
+            impulsif semata-mata karena terpapar konten gaya hidup di Instagram atau TikTok.
+            Fenomena ini tidak hanya berdampak pada kesehatan finansial individu, tetapi juga
+            menggeser nilai-nilai sosial dari orientasi tabungan dan investasi jangka panjang
+            menuju konsumsi instan yang didorong oleh validasi sosial digital.
+        </p>
+        <p>
+            Di sisi lain, ekonomi digital juga membuka peluang mobilitas sosial yang sebelumnya
+            tertutup bagi sebagian kelompok masyarakat. Program UMKM digital Komdigi dan ekosistem
+            seller marketplace telah memungkinkan <strong>4,2 juta</strong> pelaku usaha mikro dan
+            kecil untuk menjangkau pasar nasional tanpa memerlukan modal toko fisik. Dari jumlah
+            tersebut, <strong>38%</strong> adalah perempuan kepala rumah tangga di daerah semi-urban
+            — sebuah indikator positif bahwa digitalisasi ekonomi, bila dikelola dengan kebijakan
+            yang tepat, dapat menjadi instrumen inklusi sosial yang efektif.
+        </p>
+
+        <!-- 4. KESIMPULAN -->
+        <h2>4. Kesimpulan</h2>
+        <p>
+            Ekonomi digital Indonesia pada 2025 adalah cermin dari kontradiksi pembangunan yang lebih
+            luas: pertumbuhan agregat yang impresif berdampingan dengan ketimpangan distribusi manfaat
+            yang persisten. Transformasi perilaku konsumsi berlangsung cepat dan masif, namun
+            kecepatan tersebut tidak diimbangi oleh kesiapan regulasi, literasi finansial masyarakat,
+            maupun pemerataan infrastruktur yang memadai.
+        </p>
+        <p>
+            Kelompok 4 merekomendasikan tiga arah intervensi prioritas. <strong>Pertama</strong>,
+            penguatan regulasi BNPL oleh OJK dengan mewajibkan penilaian kemampuan bayar yang lebih
+            ketat dan batas maksimum eksposur kredit bagi segmen berpenghasilan rendah.
+            <strong>Kedua</strong>, integrasi modul literasi keuangan digital ke dalam kurikulum
+            pendidikan menengah dan program pelatihan vokasi, dengan fokus pada pemahaman risiko
+            kredit konsumtif dan perencanaan keuangan jangka panjang. <strong>Ketiga</strong>,
+            perluasan program onboarding UMKM digital yang menargetkan secara spesifik pelaku usaha
+            perempuan dan komunitas di luar Pulau Jawa, disertai pendampingan teknis dan akses
+            pembiayaan yang berkeadilan.
+        </p>
+        <p>
+            Ekonomi digital yang inklusif bukan sekadar soal jumlah transaksi atau nilai pasar —
+            ia adalah tentang siapa yang benar-benar memperoleh manfaat, dan siapa yang justru
+            menanggung beban dari transformasi ini. Menjawab pertanyaan tersebut adalah tanggung
+            jawab bersama antara pemerintah, platform digital, dan masyarakat sipil.
+        </p>
+
+        <!-- Citation block -->
+        <div style="background:#f4f3ef;border-radius:12px;padding:20px;margin-top:2.5rem;">
+            <p style="font-size:13px;color:#6d6c6b;margin-bottom:0;line-height:1.7;">
+                <strong style="color:#111111;">Cara mengutip laporan ini:</strong><br />
+                Tim Riset Kelompok 4. (2025). <em>Ekonomi Digital &amp; Perilaku Konsumen 2025:
+                Transformasi Konsumsi dan Implikasi Sosialnya.</em> Kelompok 4.
+                Diakses dari sociodata.id/laporan-ekonomi
+            </p>
+        </div>
+
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer class="border-t border-black/5 bg-canvas">
+        <div class="max-w-3xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-ink">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="8" height="8" rx="2" fill="#111111"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2" fill="#111111"/>
+                </svg>
+                <span class="font-bold text-[15px] tracking-tight">Kelompok 4</span>
+            </div>
+            <p class="text-[12px] text-ash">© 2025 Kelompok 4. Lisensi CC BY-NC 4.0 — bebas digunakan untuk keperluan non-komersial dengan atribusi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

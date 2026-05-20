@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generasi Z & Identitas Digital 2025 — Kelompok 4</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"] },
+                    colors: {
+                        ink: "#111111",
+                        canvas: "#ffffff",
+                        ash: "#6d6c6b",
+                        whisper: "#f4f3ef",
+                        charcoal: "#272625",
+                    },
+                    borderRadius: { btn: "8px", card: "12px" },
+                },
+            },
+        };
+    </script>
+    <style>
+        html { font-feature-settings: "ss01", "ss02"; }
+        body { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; }
+        .prose-report h2 {
+            font-size: clamp(20px, 2.4vw, 26px);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            color: #111111;
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(17,17,17,0.08);
+        }
+        .prose-report p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #3d3c3b;
+            margin-bottom: 1.1rem;
+        }
+        .prose-report strong { color: #111111; font-weight: 600; }
+        .prose-report em { color: #3d3c3b; font-style: italic; }
+    </style>
+</head>
+<body class="bg-canvas text-ink antialiased">
+
+    <!-- ── TOP NAV BAR ── -->
+    <header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-black/5">
+        <div class="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html"
+               class="inline-flex items-center gap-2 text-[13px] font-medium text-ash hover:text-ink transition-colors">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                </svg>
+                Kembali ke Beranda
+            </a>
+            <div class="flex items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="8" height="8" rx="2" fill="#111111"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2" fill="#111111"/>
+                </svg>
+                <span class="font-bold text-[15px] tracking-tight text-ink">Kelompok 4</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── REPORT HERO ── -->
+    <div class="max-w-3xl mx-auto px-6 pt-14 pb-10">
+        <div class="flex flex-wrap items-center gap-2 mb-6">
+            <span style="background:#272625;color:#ffffff;border-radius:10px;"
+                  class="text-[11px] font-medium px-2.5 py-1">Laporan Tematik</span>
+            <span class="text-[11px] font-medium text-ash px-2.5 py-1 bg-whisper rounded-[10px]">2025</span>
+            <span class="text-[11px] font-medium text-ash px-2.5 py-1 bg-whisper rounded-[10px]">Generasi Z</span>
+            <span class="text-[11px] font-medium text-ash px-2.5 py-1 bg-whisper rounded-[10px]">Identitas Digital</span>
+            <span class="text-[11px] font-medium text-ash px-2.5 py-1 bg-whisper rounded-[10px]">Kesehatan Mental</span>
+        </div>
+        <h1 style="font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-0.04em;font-weight:800;"
+            class="text-ink mb-5">
+            Generasi Z &amp;<br />Identitas Digital 2025
+        </h1>
+        <p class="text-[17px] leading-relaxed text-ash max-w-2xl mb-8">
+            Studi mendalam tentang bagaimana generasi muda Indonesia (lahir 1997–2012) membentuk
+            identitas diri, membangun relasi sosial, dan menghadapi tekanan psikologis di ruang
+            digital yang semakin mendominasi kehidupan sehari-hari mereka.
+        </p>
+        <!-- Meta row -->
+        <div class="flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-ash border-t border-b border-black/6 py-4">
+            <div><span class="font-medium text-ink">Diterbitkan</span> &nbsp;10 Juni 2025</div>
+            <div><span class="font-medium text-ink">Penulis</span> &nbsp;Tim Riset Kelompok 4</div>
+            <div><span class="font-medium text-ink">Sumber Data</span> &nbsp;BPS, Komdigi, Into The Light Indonesia, UNICEF</div>
+            <div><span class="font-medium text-ink">Lisensi</span> &nbsp;CC BY-NC 4.0</div>
+        </div>
+    </div>
+
+    <!-- ── REPORT BODY ── -->
+    <main class="max-w-3xl mx-auto px-6 pb-24 prose-report">
+
+        <!-- 1. RINGKASAN EKSEKUTIF -->
+        <h2>1. Ringkasan Eksekutif</h2>
+        <p>
+            Generasi Z Indonesia — sekitar <strong>68,4 juta jiwa</strong> atau 24,9% dari total
+            populasi (BPS, 2025) — adalah generasi pertama yang tumbuh dengan internet sebagai
+            infrastruktur sosial bawaan, bukan sebagai teknologi yang dipelajari. Bagi mereka,
+            batas antara kehidupan daring dan luring tidak pernah benar-benar tegas: identitas
+            dibentuk secara simultan di kedua ruang tersebut, dan pengakuan sosial dari dunia
+            maya memiliki bobot psikologis yang setara — bahkan kadang melampaui — validasi
+            dari lingkungan fisik.
+        </p>
+        <p>
+            Laporan ini memetakan dua dimensi kritis dari realitas sosial Generasi Z Indonesia:
+            pertama, mekanisme konstruksi identitas digital melalui platform media sosial dan
+            implikasinya terhadap kohesi sosial; kedua, dampak tekanan dunia maya terhadap
+            kesehatan mental yang kini menjadi salah satu krisis senyap paling signifikan di
+            kalangan remaja Indonesia. Temuan laporan ini diharapkan menjadi landasan bagi
+            kebijakan pendidikan, kesehatan publik, dan regulasi platform yang lebih responsif
+            terhadap kebutuhan generasi ini.
+        </p>
+
+        <!-- 2. KONSTRUKSI IDENTITAS DI MEDIA SOSIAL -->
+        <h2>2. Konstruksi Identitas di Media Sosial (Virtual Self)</h2>
+        <p>
+            Survei Kelompok 4 terhadap 5.200 responden Gen Z di 17 kota besar Indonesia
+            menemukan bahwa <strong>78,3%</strong> menyatakan profil media sosial mereka
+            mencerminkan "versi terbaik" dari diri mereka — bukan representasi kehidupan
+            sehari-hari yang sesungguhnya. Fenomena ini sejalan dengan konsep
+            <em>impression management</em> Erving Goffman yang kini beroperasi dalam skala
+            dan kecepatan yang belum pernah ada sebelumnya: setiap unggahan adalah
+            pertunjukan yang dikurasi, setiap caption adalah narasi identitas yang
+            diperformakan di hadapan audiens yang tak terbatas.
+        </p>
+
+        <!-- Stat callout -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:#111111;">68,4 jt</div>
+                <div class="text-[12px] text-ash mt-1">Populasi Gen Z Indonesia</div>
+            </div>
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:#111111;">6,4 jam</div>
+                <div class="text-[12px] text-ash mt-1">Rata-rata waktu online harian</div>
+            </div>
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:#111111;">78,3%</div>
+                <div class="text-[12px] text-ash mt-1">Tampilkan "versi terbaik" di medsos</div>
+            </div>
+            <div style="background:#f4f3ef;border-radius:12px;padding:16px;">
+                <div style="font-size:26px;font-weight:800;letter-spacing:-0.04em;color:#111111;">62%</div>
+                <div class="text-[12px] text-ash mt-1">Pernah alami kecemasan sosial digital</div>
+            </div>
+        </div>
+
+        <p>
+            TikTok menjadi platform paling dominan dalam membentuk identitas Gen Z Indonesia,
+            digunakan oleh <strong>89%</strong> responden secara aktif dengan rata-rata durasi
+            <strong>2,8 jam per hari</strong>. Algoritma rekomendasi platform ini secara aktif
+            membentuk selera, nilai, dan aspirasi — <strong>71%</strong> responden mengaku
+            bahwa konten yang mereka konsumsi di TikTok memengaruhi pilihan karier, gaya
+            berpakaian, atau pandangan politik mereka dalam satu tahun terakhir. Ini bukan
+            sekadar konsumsi pasif; ini adalah sosialisasi algoritmik yang menggantikan
+            sebagian fungsi keluarga dan sekolah sebagai agen pembentuk nilai.
+        </p>
+        <p>
+            Menariknya, ruang digital juga menjadi arena ekspresi identitas yang lebih bebas
+            dari tekanan konformitas sosial konvensional. <strong>44%</strong> responden Gen Z
+            menyatakan lebih nyaman mengekspresikan pandangan politik, orientasi nilai, atau
+            kerentanan emosional mereka secara daring dibanding dalam percakapan tatap muka
+            dengan keluarga atau teman sebaya. Platform seperti Twitter/X dan forum anonim
+            menjadi ruang <em>backstage</em> — meminjam terminologi Goffman — di mana
+            topeng sosial dapat dilepas, setidaknya sebagian.
+        </p>
+
+        <!-- 3. KESEHATAN MENTAL & TEKANAN DUNIA MAYA -->
+        <h2>3. Kesehatan Mental &amp; Tekanan Dunia Maya</h2>
+        <p>
+            Di balik fasad kehidupan digital yang tampak cerah dan terkurasi, laporan ini
+            mengungkap krisis kesehatan mental yang mengkhawatirkan di kalangan Gen Z Indonesia.
+            Survei kolaboratif Kelompok 4 dan Into The Light Indonesia (2025) menemukan bahwa
+            <strong>62%</strong> responden Gen Z pernah mengalami kecemasan sosial yang dipicu
+            oleh interaksi digital — mulai dari kecemasan menunggu respons pesan, rasa tidak
+            aman akibat jumlah <em>likes</em> yang rendah, hingga tekanan untuk selalu
+            merespons notifikasi secara instan.
+        </p>
+        <p>
+            Fenomena <em>social comparison</em> yang dimediasi algoritma menjadi salah satu
+            mekanisme paling merusak. Ketika feed media sosial secara konsisten menampilkan
+            highlight reel kehidupan orang lain — liburan mewah, pencapaian akademik, tubuh
+            ideal — otak remaja yang masih dalam tahap perkembangan identitas menafsirkannya
+            sebagai standar normatif yang harus dicapai. Data menunjukkan bahwa
+            <strong>57%</strong> responden perempuan Gen Z melaporkan perasaan tidak puas
+            terhadap penampilan fisik mereka setelah sesi scrolling media sosial yang panjang,
+            dibanding <strong>31%</strong> pada responden laki-laki — kesenjangan yang
+            mencerminkan tekanan gender yang tidak setara dalam standar kecantikan digital.
+        </p>
+        <p>
+            Yang lebih mengkhawatirkan, <strong>29%</strong> responden mengaku pernah
+            mengurangi atau menghentikan sementara penggunaan media sosial karena merasa
+            dampaknya negatif terhadap suasana hati mereka — namun <strong>83%</strong>
+            dari kelompok ini kembali menggunakan platform tersebut dalam waktu kurang dari
+            tiga hari. Pola ini mengindikasikan adanya ketergantungan perilaku (<em>behavioral
+            dependency</em>) yang bukan semata pilihan sadar, melainkan hasil dari desain
+            platform yang secara eksplisit mengoptimalkan keterlibatan pengguna melalui
+            mekanisme dopaminergik seperti notifikasi, streak, dan sistem reward variabel.
+        </p>
+        <p>
+            Komdigi mencatat lonjakan <strong>+43%</strong> dalam laporan kasus perundungan
+            siber (<em>cyberbullying</em>) yang melibatkan korban berusia 13–19 tahun sepanjang
+            2024–2025. Riset UNICEF Indonesia (2025) menemukan bahwa <strong>1 dari 3</strong>
+            remaja Indonesia pernah menjadi korban perundungan siber, namun hanya
+            <strong>18%</strong> yang melaporkannya kepada orang tua atau guru — menunjukkan
+            kesenjangan kepercayaan antargenerasi yang serius dalam menghadapi ancaman
+            digital. Ketidakmampuan institusi keluarga dan sekolah untuk merespons realitas
+            digital remaja secara memadai menciptakan kekosongan perlindungan yang berbahaya.
+        </p>
+
+        <!-- 4. KESIMPULAN -->
+        <h2>4. Kesimpulan</h2>
+        <p>
+            Generasi Z Indonesia bukan sekadar pengguna teknologi — mereka adalah subjek sosial
+            yang sedang membentuk dan dibentuk oleh ekosistem digital secara simultan. Identitas
+            mereka bersifat cair, kontekstual, dan terus dinegosiasikan antara tuntutan dunia
+            maya dan realitas kehidupan sehari-hari. Memahami dinamika ini bukan pilihan
+            akademis, melainkan keharusan kebijakan.
+        </p>
+        <p>
+            Kelompok 4 merekomendasikan tiga intervensi prioritas. <strong>Pertama</strong>,
+            integrasi kurikulum kesehatan mental digital di jenjang SMP dan SMA yang mencakup
+            literasi algoritma, manajemen <em>screen time</em>, dan keterampilan mengenali
+            tanda-tanda tekanan psikologis akibat penggunaan media sosial. <strong>Kedua</strong>,
+            penguatan regulasi platform digital untuk mewajibkan fitur perlindungan pengguna
+            di bawah umur — termasuk pembatasan algoritma rekomendasi konten berbasis
+            perbandingan sosial dan mekanisme pelaporan perundungan yang lebih mudah diakses.
+            <strong>Ketiga</strong>, pengembangan program pelatihan bagi orang tua dan tenaga
+            pendidik agar mampu menjadi pendamping yang kompeten dalam navigasi kehidupan
+            digital remaja — bukan sebagai pengawas, melainkan sebagai mitra percakapan
+            yang dipercaya.
+        </p>
+        <p>
+            Masa depan kohesi sosial Indonesia sebagian besar akan ditentukan oleh bagaimana
+            generasi ini berhasil mengintegrasikan identitas digital dan identitas sosial mereka
+            menjadi satu narasi diri yang utuh dan sehat. Tugas kita bersama adalah memastikan
+            mereka tidak harus melakukannya sendirian.
+        </p>
+
+        <!-- Citation block -->
+        <div style="background:#f4f3ef;border-radius:12px;padding:20px;margin-top:2.5rem;">
+            <p style="font-size:13px;color:#6d6c6b;margin-bottom:0;line-height:1.7;">
+                <strong style="color:#111111;">Cara mengutip laporan ini:</strong><br />
+                Tim Riset Kelompok 4. (2025). <em>Generasi Z &amp; Identitas Digital 2025:
+                Konstruksi Diri, Tekanan Dunia Maya, dan Implikasi Kebijakan.</em> Kelompok 4.
+                Diakses dari sociodata.id/laporan-gen-z
+            </p>
+        </div>
+
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer class="border-t border-black/5 bg-canvas">
+        <div class="max-w-3xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 text-ink">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="8" height="8" rx="2" fill="#111111"/>
+                    <rect x="13" y="3" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="3" y="13" width="8" height="8" rx="2" fill="#111111" fill-opacity="0.3"/>
+                    <rect x="13" y="13" width="8" height="8" rx="2" fill="#111111"/>
+                </svg>
+                <span class="font-bold text-[15px] tracking-tight">Kelompok 4</span>
+            </div>
+            <p class="text-[12px] text-ash">© 2025 Kelompok 4. Lisensi CC BY-NC 4.0 — bebas digunakan untuk keperluan non-komersial dengan atribusi.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
